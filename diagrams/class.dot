@@ -1,0 +1,28 @@
+digraph DeliveryClasses {
+    graph [bgcolor=white, pad=0.18, nodesep=0.24, ranksep=0.57];
+    node [shape=record, style=filled, fillcolor="#F0F5FA", color="#355985",
+          fontname="Times New Roman", fontsize=13, margin="0.12,0.10"];
+    edge [color="#455269", fontname="Times New Roman", fontsize=11];
+    check [label="{SelfCheck|+ main(String[]) : void\l}"];
+    svc [label="{DeliveryService|- factory : DeliveryPolicyFactory\l|+ calculate(DeliveryRequest) : double\l+ addLockerCost(DeliveryService, DeliveryRequest) : double\l}", fillcolor="#DDEBFA"];
+    factory [label="{DeliveryPolicyFactory|+ get(DeliveryType) : DeliveryPolicy\l}"];
+    req [label="{«record» DeliveryRequest|+ type : DeliveryType\l+ distanceKm, weightKg, orderAmount : double\l}"];
+    types [label="{«enum» DeliveryType|STANDARD\lEXPRESS\lPICKUP\lLOCKER\l}"];
+    policy [label="{«interface» DeliveryPolicy|+ supports(DeliveryRequest) : boolean\l+ calculateCost(DeliveryRequest) : double\l}"];
+    std [label="StandardCourierPolicy"];
+    exp [label="ExpressPolicy"];
+    pick [label="PickupPolicy"];
+    locker [label="LockerPolicy", fillcolor="#DDEBFA"];
+
+    check -> svc [style=dashed, arrowhead=open];
+    svc -> factory [arrowtail=diamond, dir=both, arrowhead=none, headlabel="1"];
+    svc -> req [style=dashed, arrowhead=open];
+    factory -> policy [style=dashed, arrowhead=open, label="выбирает"];
+    req -> types;
+    policy -> std [style=dashed, dir=back, arrowtail=empty];
+    policy -> exp [style=dashed, dir=back, arrowtail=empty];
+    policy -> pick [style=dashed, dir=back, arrowtail=empty];
+    policy -> locker [style=dashed, dir=back, arrowtail=empty];
+    {rank=same; factory; req}
+    {rank=same; std; exp; pick; locker}
+}

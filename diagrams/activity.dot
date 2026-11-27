@@ -1,0 +1,26 @@
+digraph DeliveryActivity {
+    graph [bgcolor=white, pad=0.15, nodesep=0.42, ranksep=0.36];
+    node [shape=box, style="rounded,filled", fillcolor="#EAF2F8", color="#355985",
+          fontname="Times New Roman", fontsize=13, margin="0.15,0.10"];
+    edge [fontname="Times New Roman", fontsize=12, color="#455269", fontcolor="#273348"];
+    start [label="Начало", shape=oval, fillcolor="#E3EFDF"];
+    req [label="Получить DeliveryRequest"];
+    helper [label="addLockerCost вызван?", shape=diamond, fillcolor="#FFF2CC"];
+    convert [label="Создать запрос с типом LOCKER\nСохранить расстояние, вес и сумму", fillcolor="#DDEBFA"];
+    factory [label="factory.get(request.type())\nSTANDARD, EXPRESS, PICKUP или LOCKER"];
+    supports [label="policy.supports(request)?", shape=diamond, fillcolor="#FFF2CC"];
+    cost [label="Вызвать policy.calculateCost(request)\nLockerPolicy возвращает 200"];
+    reject [label="IllegalArgumentException\nUnsupported delivery", fillcolor="#FCE4D6"];
+    result [label="Вернуть стоимость"];
+    end [label="Завершение", shape=oval, fillcolor="#E3EFDF"];
+    start -> req -> helper;
+    helper -> convert [label="да"];
+    helper -> factory [label="нет"];
+    convert -> factory;
+    factory -> supports;
+    supports -> cost [label="да"];
+    supports -> reject [label="нет"];
+    cost -> result -> end;
+    reject -> end;
+    {rank=same; cost; reject}
+}
